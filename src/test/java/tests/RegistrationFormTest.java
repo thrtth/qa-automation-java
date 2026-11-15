@@ -1,10 +1,8 @@
 package tests;
 
-import com.codeborne.selenide.Condition;
 import org.junit.jupiter.api.Test;
-import java.io.File;
 
-import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
@@ -26,7 +24,7 @@ public class RegistrationFormTest extends TestBase {
         $("#subjectsInput").click();
         $("#subjectsInput").setValue("Arts").pressEnter();
         $("#hobbiesWrapper").$(byText("Music")).click();
-        $("#uploadPicture").uploadFile(new File("src/test/resources/bug.png"));
+        $("#uploadPicture").uploadFromClasspath("bug.png");
         $("#currentAddress").setValue("Text text text");
         $("#state input").setValue("Haryana").pressEnter();
         $("#city input").setValue("Panipat").pressEnter();
@@ -64,8 +62,8 @@ public class RegistrationFormTest extends TestBase {
         open("/automation-practice-form");
         $("#submit").click();
 
-        $(".modal-content").shouldNot(Condition.exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(Condition.visible);
+        $(".modal-content").shouldNot(exist);
+        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
     }
 
     @Test
@@ -75,8 +73,8 @@ public class RegistrationFormTest extends TestBase {
         $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("1234567890").pressEnter();
 
-        $(".modal-content").shouldNot(Condition.exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(Condition.visible);
+        $(".modal-content").shouldNot(exist);
+        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
     }
 
     @Test
@@ -86,8 +84,8 @@ public class RegistrationFormTest extends TestBase {
         $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("1234567890").pressEnter();
 
-        $(".modal-content").shouldNot(Condition.exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(Condition.visible);
+        $(".modal-content").shouldNot(exist);
+        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
     }
 
     @Test
@@ -98,7 +96,7 @@ public class RegistrationFormTest extends TestBase {
         $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("1234567").pressEnter();
 
-        $(".modal-content").shouldNot(Condition.exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(Condition.visible);
+        $(".modal-content").shouldNot(exist);
+        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
     }
 }

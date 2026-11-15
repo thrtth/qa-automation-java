@@ -1,8 +1,8 @@
 package tests;
 
-import com.codeborne.selenide.Condition;
 import org.junit.jupiter.api.Test;
 
+import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
@@ -25,9 +25,9 @@ public class SimpleRegistrationFormTest extends TestBase{
         open("/text-box");
         $("#submit").click();
 
-        $("#output #name").shouldNot(Condition.exist);
-        $("#output #email").shouldNot(Condition.exist);
-        $("#output #currentAddress").shouldNot(Condition.exist);
-        $("#output #permanentAddress").shouldNot(Condition.exist);
+        $("#output #name").shouldNot(exist);
+        $("#output #email").shouldNot(exist);
+        $("#output #currentAddress").shouldNot(exist);
+        $("#output #permanentAddress").shouldNot(exist);
     }
 }
