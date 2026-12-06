@@ -6,55 +6,56 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
+import static testData.TestData.*;
 
 public class RegistrationFormTest extends TestBase {
 
     @Test
     void successfulFillFormTest() {
         open("/automation-practice-form");
-        $("#firstName").setValue("Nick");
-        $("#lastName").setValue("Testov");
-        $("#userEmail").setValue("Testov@test.test");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("1234567890");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#userEmail").setValue(userEmail);
+        $("#genterWrapper").$(byText(genderMale)).click();
+        $("#userNumber").setValue(userNumber);
         $("#dateOfBirthInput").click();
-        $(".react-datepicker__month-select").selectOption("October");
-        $(".react-datepicker__year-select").selectOption("2000");
+        $(".react-datepicker__month-select").selectOption(month);
+        $(".react-datepicker__year-select").selectOption(year);
         $(".react-datepicker__day--022").click();
         $("#subjectsInput").click();
-        $("#subjectsInput").setValue("Arts").pressEnter();
-        $("#hobbiesWrapper").$(byText("Music")).click();
-        $("#uploadPicture").uploadFromClasspath("bug.png");
-        $("#currentAddress").setValue("Text text text");
-        $("#state input").setValue("Haryana").pressEnter();
-        $("#city input").setValue("Panipat").pressEnter();
+        $("#subjectsInput").setValue(subject).pressEnter();
+        $("#hobbiesWrapper").$(byText(hobbie)).click();
+        $("#uploadPicture").uploadFromClasspath(fileName);
+        $("#currentAddress").setValue(currentAddress);
+        $("#state input").setValue(state).pressEnter();
+        $("#city input").setValue(city).pressEnter();
         $("#submit").click();
 
-        $("#example-modal-sizes-title-lg").shouldHave(text("Thanks for submitting the form"));
-        $(".modal-body").$(byText("Student Name")).parent().shouldHave(text("Nick Testov"));
-        $(".modal-body").$(byText("Student Email")).parent().shouldHave(text("Testov@test.test"));
-        $(".modal-body").$(byText("Gender")).parent().shouldHave(text("Male"));
-        $(".modal-body").$(byText("Mobile")).parent().shouldHave(text("1234567890"));
-        $(".modal-body").$(byText("Date of Birth")).parent().shouldHave(text("22 October,2000"));
-        $(".modal-body").$(byText("Subjects")).parent().shouldHave(text("Arts"));
-        $(".modal-body").$(byText("Hobbies")).parent().shouldHave(text("Music"));
-        $(".modal-body").$(byText("Picture")).parent().shouldHave(text("Bug.png"));
-        $(".modal-body").$(byText("Address")).parent().shouldHave(text("Text text text"));
-        $(".modal-body").$(byText("State and City")).parent().shouldHave(text("Haryana Panipat"));
+        $("#example-modal-sizes-title-lg").shouldHave(text(thanksText));
+        $(".modal-body").$(byText("Student Name")).parent().shouldHave(text(fullName));
+        $(".modal-body").$(byText("Student Email")).parent().shouldHave(text(userEmail));
+        $(".modal-body").$(byText("Gender")).parent().shouldHave(text(genderMale));
+        $(".modal-body").$(byText("Mobile")).parent().shouldHave(text(userNumber));
+        $(".modal-body").$(byText("Date of Birth")).parent().shouldHave(text(dateOfBirth));
+        $(".modal-body").$(byText("Subjects")).parent().shouldHave(text(subject));
+        $(".modal-body").$(byText("Hobbies")).parent().shouldHave(text(hobbie));
+        $(".modal-body").$(byText("Picture")).parent().shouldHave(text(fileName));
+        $(".modal-body").$(byText("Address")).parent().shouldHave(text(currentAddress));
+        $(".modal-body").$(byText("State and City")).parent().shouldHave(text(stateAndcity));
     }
 
     @Test
     void onlyFillRequiredFieldsTest() {
         open("/automation-practice-form");
-        $("#firstName").setValue("Nick");
-        $("#lastName").setValue("Testov");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("1234567890").pressEnter();
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#genterWrapper").$(byText(genderMale)).click();
+        $("#userNumber").setValue(userNumber).pressEnter();
 
-        $("#example-modal-sizes-title-lg").shouldHave(text("Thanks for submitting the form"));
-        $(".modal-body").$(byText("Student Name")).parent().shouldHave(text("Nick Testov"));
-        $(".modal-body").$(byText("Gender")).parent().shouldHave(text("Male"));
-        $(".modal-body").$(byText("Mobile")).parent().shouldHave(text("1234567890"));
+        $("#example-modal-sizes-title-lg").shouldHave(text(thanksText));
+        $(".modal-body").$(byText("Student Name")).parent().shouldHave(text(fullName));
+        $(".modal-body").$(byText("Gender")).parent().shouldHave(text(genderMale));
+        $(".modal-body").$(byText("Mobile")).parent().shouldHave(text(userNumber));
     }
 
     @Test
@@ -63,40 +64,40 @@ public class RegistrationFormTest extends TestBase {
         $("#submit").click();
 
         $(".modal-content").shouldNot(exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
+        $(byText(thanksText)).shouldNotBe(visible);
     }
 
     @Test
     void firstNameMissingTest() {
         open("/automation-practice-form");
-        $("#lastName").setValue("Testov");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("1234567890").pressEnter();
+        $("#lastName").setValue(lastName);
+        $("#genterWrapper").$(byText(genderMale)).click();
+        $("#userNumber").setValue(userNumber).pressEnter();
 
         $(".modal-content").shouldNot(exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
+        $(byText(thanksText)).shouldNotBe(visible);
     }
 
     @Test
     void lastNameMissingTest() {
         open("/automation-practice-form");
-        $("#firstName").setValue("Nick");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("1234567890").pressEnter();
+        $("#firstName").setValue(firstName);
+        $("#genterWrapper").$(byText(genderMale)).click();
+        $("#userNumber").setValue(userNumber).pressEnter();
 
         $(".modal-content").shouldNot(exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
+        $(byText(thanksText)).shouldNotBe(visible);
     }
 
     @Test
     void incorrectMobileNumberTest() {
         open("/automation-practice-form");
-        $("#firstName").setValue("Nick");
-        $("#lastName").setValue("Testov");
-        $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("1234567").pressEnter();
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#genterWrapper").$(byText(genderMale)).click();
+        $("#userNumber").setValue(incorrectNumber).pressEnter();
 
         $(".modal-content").shouldNot(exist);
-        $(byText("Thanks for submitting the form")).shouldNotBe(visible);
+        $(byText(thanksText)).shouldNotBe(visible);
     }
 }

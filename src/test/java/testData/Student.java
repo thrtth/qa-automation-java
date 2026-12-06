@@ -1,4 +1,4 @@
-package data;
+package testData;
 
 public class Student {
     private final String firstName;

@@ -1,8 +1,8 @@
 package tests;
 
 import com.codeborne.selenide.CollectionCondition;
-import data.RadioButton;
-import data.Student;
+import testData.RadioButton;
+import testData.Student;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.*;
