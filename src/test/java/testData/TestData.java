@@ -11,13 +11,12 @@ public class TestData {
     public static String year = "2000";
     public static String dateOfBirth = "22 October,2000";
     public static String subject = "Arts";
-    public static String hobbie = "Music";
+    public static String hobbies = "Music";
     public static String fileName = "bug.png";
     public static String currentAddress = "Text text text";
     public static String state = "Haryana";
     public static String city = "Panipat";
-    public static String stateAndcity = "Haryana Panipat";
+    public static String stateAndCity = "Haryana Panipat";
     public static String thanksText = "Thanks for submitting the form";
     public static String incorrectNumber = "1234567";
-
 }

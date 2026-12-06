@@ -24,7 +24,7 @@ public class RegistrationFormTest extends TestBase {
         $(".react-datepicker__day--022").click();
         $("#subjectsInput").click();
         $("#subjectsInput").setValue(subject).pressEnter();
-        $("#hobbiesWrapper").$(byText(hobbie)).click();
+        $("#hobbiesWrapper").$(byText(hobbies)).click();
         $("#uploadPicture").uploadFromClasspath(fileName);
         $("#currentAddress").setValue(currentAddress);
         $("#state input").setValue(state).pressEnter();
@@ -38,10 +38,10 @@ public class RegistrationFormTest extends TestBase {
         $(".modal-body").$(byText("Mobile")).parent().shouldHave(text(userNumber));
         $(".modal-body").$(byText("Date of Birth")).parent().shouldHave(text(dateOfBirth));
         $(".modal-body").$(byText("Subjects")).parent().shouldHave(text(subject));
-        $(".modal-body").$(byText("Hobbies")).parent().shouldHave(text(hobbie));
+        $(".modal-body").$(byText("Hobbies")).parent().shouldHave(text(hobbies));
         $(".modal-body").$(byText("Picture")).parent().shouldHave(text(fileName));
         $(".modal-body").$(byText("Address")).parent().shouldHave(text(currentAddress));
-        $(".modal-body").$(byText("State and City")).parent().shouldHave(text(stateAndcity));
+        $(".modal-body").$(byText("State and City")).parent().shouldHave(text(stateAndCity));
     }
 
     @Test
