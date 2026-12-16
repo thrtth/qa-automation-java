@@ -7,7 +7,7 @@ public class TestData {
     public static String userEmail = "Testov@test.com";
     public static String genderMale = "Male";
     public static String userNumber = "1234567890";
-    public static String day = ".react-datepicker__day--022";
+    public static String day = "022";
     public static String month = "October";
     public static String year = "2000";
     public static String dateOfBirth = "22 October,2000";

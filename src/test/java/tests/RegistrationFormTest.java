@@ -21,7 +21,7 @@ public class RegistrationFormTest extends TestBase {
         $("#dateOfBirthInput").click();
         $(".react-datepicker__month-select").selectOption(month);
         $(".react-datepicker__year-select").selectOption(year);
-        $(day).click();
+        $(".react-datepicker__day--" + day + ":not(.react-datepicker__day--outside-month)").click();
         $("#subjectsInput").click();
         $("#subjectsInput").setValue(subject).pressEnter();
         $("#hobbiesWrapper").$(byText(hobbies)).click();
