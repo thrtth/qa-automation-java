@@ -3,7 +3,7 @@ package pages;
 import com.codeborne.selenide.SelenideElement;
 import pages.components.CalendarComponent;
 
-import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
@@ -27,6 +27,7 @@ public class RegistrationFormPage {
     private final SelenideElement submitButton = $("#submit");
     private final SelenideElement title = $("#example-modal-sizes-title-lg");
     private final SelenideElement resultContainer = $(".modal-body");
+    private final SelenideElement resultModal = $(".modal-content");
 
     public RegistrationFormPage openPage() {
         open("/automation-practice-form");
@@ -109,4 +110,15 @@ public class RegistrationFormPage {
         resultContainer.$(byText(key)).parent().shouldHave(text(value));
         return this;
     }
+
+    public RegistrationFormPage resultModalNotExist() {
+        resultModal.shouldNot(exist);
+        return this;
+    }
+
+    public RegistrationFormPage textNotVisible(String text) {
+        $(byText(text)).shouldNotBe(visible);
+        return this;
+    }
+
 }

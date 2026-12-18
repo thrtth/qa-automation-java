@@ -41,58 +41,58 @@ public class RegistrationFormTest extends TestBase {
 
     @Test
     void onlyFillRequiredFieldsTest() {
-        open("/automation-practice-form");
-        $("#firstName").setValue(firstName);
-        $("#lastName").setValue(lastName);
-        $("#genterWrapper").$(byText(genderMale)).click();
-        $("#userNumber").setValue(userNumber).pressEnter();
-
-        $("#example-modal-sizes-title-lg").shouldHave(text(thanksText));
-        $(".modal-body").$(byText("Student Name")).parent().shouldHave(text(fullName));
-        $(".modal-body").$(byText("Gender")).parent().shouldHave(text(genderMale));
-        $(".modal-body").$(byText("Mobile")).parent().shouldHave(text(userNumber));
+        registrationFormPage.openPage()
+                .enterFirstName(firstName)
+                .enterLastName(lastName)
+                .setGender(genderMale)
+                .enterUserNumber(userNumber)
+                .submitForm()
+                .checkTitleText(thanksText)
+                .checkResult("Student Name", fullName)
+                .checkResult("Gender", genderMale)
+                .checkResult("Mobile", userNumber);
     }
 
     @Test
     void emptyFormSubmitTest() {
-        open("/automation-practice-form");
-        $("#submit").click();
+        registrationFormPage.openPage()
+                .submitForm()
+                .resultModalNotExist()
+                .textNotVisible(thanksText);
 
-        $(".modal-content").shouldNot(exist);
-        $(byText(thanksText)).shouldNotBe(visible);
     }
 
     @Test
     void firstNameMissingTest() {
-        open("/automation-practice-form");
-        $("#lastName").setValue(lastName);
-        $("#genterWrapper").$(byText(genderMale)).click();
-        $("#userNumber").setValue(userNumber).pressEnter();
-
-        $(".modal-content").shouldNot(exist);
-        $(byText(thanksText)).shouldNotBe(visible);
+        registrationFormPage.openPage()
+                .enterLastName(lastName)
+                .setGender(genderMale)
+                .enterUserNumber(userNumber)
+                .submitForm()
+                .resultModalNotExist()
+                .textNotVisible(thanksText);
     }
 
     @Test
     void lastNameMissingTest() {
-        open("/automation-practice-form");
-        $("#firstName").setValue(firstName);
-        $("#genterWrapper").$(byText(genderMale)).click();
-        $("#userNumber").setValue(userNumber).pressEnter();
-
-        $(".modal-content").shouldNot(exist);
-        $(byText(thanksText)).shouldNotBe(visible);
+        registrationFormPage.openPage()
+                .enterFirstName(firstName)
+                .setGender(genderMale)
+                .enterUserNumber(userNumber)
+                .submitForm()
+                .resultModalNotExist()
+                .textNotVisible(thanksText);
     }
 
     @Test
     void incorrectMobileNumberTest() {
-        open("/automation-practice-form");
-        $("#firstName").setValue(firstName);
-        $("#lastName").setValue(lastName);
-        $("#genterWrapper").$(byText(genderMale)).click();
-        $("#userNumber").setValue(incorrectNumber).pressEnter();
-
-        $(".modal-content").shouldNot(exist);
-        $(byText(thanksText)).shouldNotBe(visible);
+        registrationFormPage.openPage()
+                .enterFirstName(firstName)
+                .enterLastName(lastName)
+                .setGender(genderMale)
+                .enterUserNumber(incorrectNumber)
+                .submitForm()
+                .resultModalNotExist()
+                .textNotVisible(thanksText);
     }
 }
