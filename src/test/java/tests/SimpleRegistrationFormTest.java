@@ -1,13 +1,17 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
-
-import static testData.TestData.*;
+import testData.TestData;
 
 public class SimpleRegistrationFormTest extends TestBase{
 
     @Test
     void successfulRequiredFormTest() {
+        String firstName = TestData.getFirstName();
+        String lastName = TestData.getLastName();
+        String fullName = firstName + " " + lastName;
+        String userEmail = TestData.getEmail();
+
         textBoxPage.openPage()
                 .typeUserName(fullName)
                 .typeUserEmail(userEmail)

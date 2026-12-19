@@ -1,23 +1,86 @@
 package testData;
 
+import net.datafaker.Faker;
+
+import java.time.LocalDate;
+import java.time.format.TextStyle;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
 public class TestData {
-    public static String firstName = "Nick";
-    public static String lastName = "Testov";
-    public static String fullName = "Nick Testov";
-    public static String userEmail = "Testov@test.com";
-    public static String genderMale = "Male";
-    public static String userNumber = "1234567890";
-    public static String day = "22";
-    public static String month = "October";
-    public static String year = "2000";
-    public static String dateOfBirth = "22 October,2000";
-    public static String subject = "Arts";
-    public static String hobbies = "Music";
-    public static String fileName = "bug.png";
-    public static String currentAddress = "Text text text";
-    public static String state = "Haryana";
-    public static String city = "Panipat";
-    public static String stateAndCity = "Haryana Panipat";
     public static String thanksText = "Thanks for submitting the form";
-    public static String incorrectNumber = "1234567";
+    public static String fileName = "bug.png";
+
+    private static final Faker faker = new Faker();
+
+    public static String getFirstName() {
+        return faker.name().firstName();
+    }
+
+    public static String getLastName() {
+        return faker.name().lastName();
+    }
+
+    public static String getEmail() {
+        return faker.internet().emailAddress();
+    }
+
+    public static String getGender() {
+        return faker.selection().oneOf("Male", "Female", "Other");
+    }
+
+    public static String getUserNumber(int count) {
+        return faker.number().digits(count);
+    }
+
+    public static String[] getBirthday() {
+        LocalDate date = faker.timeAndDate().birthday(18, 35);
+        String day = String.format("%02d", date.getDayOfMonth());
+        String month = String.valueOf(date.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH));
+        String year = String.valueOf(date.getYear());
+        return new String[]{day, month, year};
+    }
+
+    public static String getSubject() {
+        return faker.selection().oneOf(
+                "Physics",
+                "Chemistry",
+                "Computer Science",
+                "Commerce",
+                "Accounting",
+                "Economics",
+                "Social Studies",
+                "Civics",
+                "Maths",
+                "Arts",
+                "Biology",
+                "English",
+                "History",
+                "Hindi"
+        );
+    }
+
+    public static String getHobbies() {
+        return faker.selection().oneOf("Sports", "Reading", "Music");
+    }
+
+    public static String getCurrentAddress() {
+        return faker.address().fullAddress();
+    }
+
+    private static final Map<String, List<String>> stateAndCity = Map.of(
+            "NCR", List.of("Delhi", "Gurgaon", "Noida"),
+            "Uttar Pradesh", List.of("Agra", "Lucknow", "Merrut"),
+            "Haryana", List.of("Karnal", "Panipat"),
+            "Rajasthan", List.of("Jaipur", "Jaiselmer")
+    );
+
+    public static String getState() {
+        return faker.selection().oneOf(stateAndCity.keySet());
+    }
+
+    public static String getCity(String state) {
+        return faker.selection().oneOf(stateAndCity.get(state));
+    }
 }
